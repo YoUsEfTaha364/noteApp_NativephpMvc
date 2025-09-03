@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Make sure we're working from the project folder
+    #RewriteBase /myproject/ 
+
+    # Ignore actual files and folders
+    #RewriteCond %{REQUEST_FILENAME} !-f
+    #RewriteCond %{REQUEST_FILENAME} !-d -->
+
+    # Rewrite everything to index.php with URL as a parameter
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
